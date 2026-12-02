@@ -1,0 +1,909 @@
+/* ===================================================================
+   RESPONSIVE LAYER  (mobile-first overrides, loaded last)
+   Breakpoints: 2400 / 1920 / 1280 / 1100 / 980 / 900 / 820 / 640 / 480 / 380 / 340
+   plus: landscape phones, short screens, touch (hover:none)
+   =================================================================== */
+html{
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%
+}
+
+body{
+  overflow-x: clip
+}
+
+.wrap{
+  padding-left: max(clamp(20px, 5vw, 96px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(20px, 5vw, 96px), env(safe-area-inset-right, 0px))
+}
+
+img,
+svg,
+canvas,
+video{
+  max-width: 100%
+}
+
+.btn,
+.btn-lite{
+  min-height: 44px
+}
+
+/* ---- mobile nav toggle (hidden on desktop) ---- */
+.nav-toggle{
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-left: 10px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .75);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  color: var(--ink);
+  flex: none
+}
+
+.nav-toggle span{
+  display: block;
+  position: relative;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: background .3s
+}
+
+.nav-toggle span::before,
+.nav-toggle span::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .4s var(--ease)
+}
+
+.nav-toggle span::before{
+  top: -6px
+}
+
+.nav-toggle span::after{
+  top: 6px
+}
+
+#nav.open .nav-toggle span{
+  background: transparent
+}
+
+#nav.open .nav-toggle span::before{
+  transform: translateY(6px) rotate(45deg)
+}
+
+#nav.open .nav-toggle span::after{
+  transform: translateY(-6px) rotate(-45deg)
+}
+
+/* ---- ultra-wide & large desktop ---- */
+@media(min-width:1920px){
+  html{
+    font-size: 112.5%
+  }
+
+  body{
+    font-size: 18px
+  }
+
+  .wrap{
+    max-width: 1960px
+  }
+}
+
+@media(min-width:2400px){
+  html{
+    font-size: 125%
+  }
+
+  body{
+    font-size: 20px
+  }
+
+  .wrap{
+    max-width: 2240px
+  }
+}
+
+/* ---- laptops / small desktops ---- */
+@media(max-width:1280px){
+  .cards{
+    gap: 16px
+  }
+
+  .ci{
+    padding: 24px
+  }
+
+  .links{
+    gap: 26px
+  }
+}
+
+@media(max-width:1100px){
+  .facts{
+    gap: 24px 32px
+  }
+
+  .pn{
+    padding: 24px
+  }
+
+  .pn-full{
+    left: 24px;
+    bottom: 24px;
+    width: min(340px, calc(100% - 48px))
+  }
+
+  .ft-grid{
+    gap: 36px
+  }
+}
+
+/* ---- tablets landscape ---- */
+@media(max-width:980px){
+
+  .admit-head{
+    align-items: flex-start
+  }
+}
+
+/* ---- short desktop screens: don't pin the admissions panel taller than the viewport ---- */
+@media(min-width:901px) and (max-height:680px){
+  .admit{
+    height: auto;
+    padding: var(--section-pad) 0
+  }
+
+  .admit>.wrap{
+    position: static;
+    height: auto;
+    display: block
+  }
+
+  .stair{
+    transform: translateY(50px) scale(.96)
+  }
+
+  .stair,
+.stair.s1,
+.stair.s2,
+.stair.s3,
+.stair.s4{
+    min-height: 0;
+    border-bottom: 1px solid rgba(28, 20, 23, .1);
+    border-radius: var(--r-lg)
+  }
+
+  .stair.s4{
+    border-color: transparent
+  }
+
+  .stairs{
+    padding-bottom: 28px
+  }
+
+  .stairs::after{
+    display: none
+  }
+}
+
+/* ---- tablets / large phones: navigation becomes a menu ---- */
+@media(max-width:820px){
+  #nav .wrap{
+    height: 64px;
+    gap: 8px
+  }
+
+  #nav .btn.fill{
+    margin-left: auto;
+    padding: 10px 20px;
+    min-height: 44px
+  }
+
+  .nav-toggle{
+    display: grid
+  }
+
+  #nav.open{
+    background: rgba(244, 232, 236, .97);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 var(--line)
+  }
+
+  #nav.open .links{
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 6px max(clamp(20px, 5vw, 96px), env(safe-area-inset-left, 0px)) 18px;
+    background: rgba(244, 232, 236, .98);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 30px -22px rgba(28, 20, 23, .35)
+  }
+
+  #nav.open .links a{
+    padding: 15px 0;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--line)
+  }
+
+  #nav.open .links a:last-child{
+    border-bottom: 0
+  }
+
+  #nav.open .links a::after{
+    display: none
+  }
+
+  .hero .wrap{
+    padding-block: 96px 56px
+  }
+
+  .hero h1{
+    max-width: 13ch
+  }
+
+  .acc{
+    gap: 14px
+  }
+}
+
+/* ---- touch tablets: hover accordion becomes a stacked list ---- */
+@media(hover:none) and (max-width:1100px){
+  .acc{
+    flex-direction: column;
+    height: auto
+  }
+
+  .pn,
+.pn:hover,
+.pn:focus-visible,
+.acc:not(:hover):not(:focus-within) .pn:first-child{
+    flex: none;
+    min-height: 300px
+  }
+
+  .pn-min{
+    display: none
+  }
+
+  .pn-full{
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    width: auto;
+    margin-top: 36px
+  }
+}
+
+/* ---- phones, portrait ---- */
+@media(max-width:640px){
+  :root{
+    --section-pad: clamp(64px, 10vh, 96px)
+  }
+
+  .sec-head{
+    gap: 16px
+  }
+
+  .manifesto{
+    padding: clamp(72px, 12vh, 120px) 0
+  }
+
+  .mgrp{
+    gap: 32px;
+    padding-right: 32px
+  }
+
+  .mgrp b{
+    width: 10px;
+    height: 10px
+  }
+
+  .marquee{
+    padding: 20px 0
+  }
+
+  .facts{
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 18px 12px
+  }
+
+  .facts strong{
+    font-size: 2rem
+  }
+
+  .facts div{
+    padding-left: 12px
+  }
+
+  .facts span{
+    display: block;
+    font-size: .8rem;
+    line-height: 1.35
+  }
+
+  .admit-panel{
+    border-radius: var(--r-xl)
+  }
+
+  .admit-head{
+    gap: 20px
+  }
+
+  .stairs{
+    gap: 12px
+  }
+
+  .stair{
+    padding: 22px 20px 24px
+  }
+
+  .events{
+    padding-bottom: var(--section-pad)
+  }
+
+  .pn{
+    min-height: 280px;
+    padding: 22px
+  }
+
+  .pn-top b{
+    font-size: 3.6rem
+  }
+
+  .visit-grid{
+    gap: 40px
+  }
+
+  .ticket.fade{
+    transform: translateY(30px) rotate(1.5deg)
+  }
+
+  .ticket.fade.in:hover{
+    transform: none
+  }
+
+  footer .ft-cta .btn-lite{
+    width: 100%;
+    justify-content: center
+  }
+
+  footer .ft-bar{
+    flex-direction: column;
+    gap: 12px
+  }
+}
+
+/* ---- small phones ---- */
+@media(max-width:480px){
+  body{
+    font-size: 16px
+  }
+
+  #nav .wrap{
+    height: 60px
+  }
+
+  .logo{
+    font-size: 1.4rem
+  }
+
+  .logo svg{
+    width: 22px;
+    height: 22px
+  }
+
+  #nav .btn.fill{
+    padding: 9px 16px;
+    font-size: .88rem
+  }
+
+  .hero{
+    min-height: 600px
+  }
+
+  .hero h1{
+    font-size: clamp(2.4rem, 11.2vw, 3rem);
+    max-width: none
+  }
+
+  .hero-foot{
+    gap: 22px
+  }
+
+  .cta{
+    width: 100%
+  }
+
+  .cta .btn,
+.vbtns .btn{
+    flex: 1 1 100%;
+    justify-content: center
+  }
+
+  h2{
+    font-size: clamp(2rem, 9.4vw, 2.6rem)
+  }
+
+  .visit h2{
+    font-size: clamp(2.6rem, 13vw, 3.4rem)
+  }
+
+  .manifesto p{
+    font-size: clamp(1.6rem, 7vw, 2rem)
+  }
+
+  .ci{
+    padding: 22px;
+    gap: 22px
+  }
+
+  .card h3{
+    font-size: 1.9rem
+  }
+
+  .stairs{
+    grid-template-columns: 1fr
+  }
+
+  .admit-panel{
+    padding-inline: 18px
+  }
+
+  .pn-full h3{
+    font-size: 1.9rem
+  }
+
+  .tk-stub b{
+    font-size: 3.4rem
+  }
+
+  .marquee span{
+    -webkit-text-stroke-width: 1px
+  }
+
+  footer .ft-cta h2{
+    max-width: none
+  }
+}
+
+/* ---- very small phones (320-380) ---- */
+@media(max-width:380px){
+  .wrap{
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px))
+  }
+
+  .logo{
+    font-size: 1.25rem;
+    gap: 7px
+  }
+
+  #nav .btn.fill{
+    padding: 8px 13px;
+    font-size: .82rem
+  }
+
+  .nav-toggle{
+    margin-left: 6px
+  }
+
+  .facts{
+    grid-template-columns: 1fr 1fr
+  }
+
+  .ticket{
+    grid-template-columns: 1fr
+  }
+
+  .ticket::before,
+.ticket::after{
+    display: none
+  }
+
+  .tk-stub{
+    flex-direction: row;
+    gap: 14px;
+    padding: 18px;
+    border-radius: var(--r-xl) var(--r-xl) 0 0
+  }
+
+  .tk-stub b{
+    font-size: 3rem
+  }
+
+  .tk-body{
+    border-left: 0;
+    border-top: 2px dashed rgba(28, 20, 23, .16)
+  }
+
+  footer .ft-social a{
+    width: 44px;
+    height: 44px
+  }
+}
+
+@media(max-width:340px){
+  .hero h1{
+    font-size: 2.2rem
+  }
+
+  .cta .btn{
+    padding: 12px 18px
+  }
+}
+
+/* ---- landscape phones & very short screens ---- */
+@media(max-height:540px) and (orientation:landscape){
+  #nav .wrap{
+    height: 56px
+  }
+
+  .hero{
+    height: auto;
+    min-height: 100svh
+  }
+
+  .hero .wrap{
+    padding-block: 76px 36px
+  }
+
+  .hero h1{
+    font-size: clamp(2rem, 10vh, 3.2rem);
+    max-width: 16ch
+  }
+
+  .hero-foot{
+    gap: 14px;
+    margin-top: 14px
+  }
+
+  .hero-foot p{
+    font-size: .95rem
+  }
+
+  .btn{
+    padding: 11px 20px
+  }
+
+  .manifesto{
+    padding: 72px 0
+  }
+
+  footer{
+    padding-top: 56px
+  }
+}
+
+/* ---- tablets in portrait: give 2-up grids breathing room ---- */
+@media(min-width:641px) and (max-width:900px){
+  .stairs{
+    grid-template-columns: repeat(2, 1fr)
+  }
+
+  .ft-grid{
+    grid-template-columns: 1fr 1fr
+  }
+}
+
+/* ---- print-safe / reduced motion niceties ---- */
+@media(prefers-reduced-motion:reduce){
+
+  .nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after{
+    transition: none
+  }
+}
+
+/* ===== EVENTS (Life beyond the lecture hall): animated accordion on touch + small screens =====
+   Desktop keeps the hover-expanding row. Here the panels stack and ONE is open at a time:
+   the one crossing the middle of the screen while scrolling, or the one you tap. */
+@media(max-width:800px), (hover:none) and (max-width:1100px){
+  .acc{
+    flex-direction: column;
+    height: auto;
+    gap: 14px;
+    --open-h: 350px
+  }
+
+  .acc .pn{
+    flex: none !important;
+    min-height: 0 !important;
+    height: 132px;
+    padding: 22px 24px;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity .9s var(--ease) var(--base, 0ms), transform .9s var(--ease) var(--base, 0ms), height .85s var(--ease), box-shadow .6s var(--ease)
+  }
+
+  .acc .pn.is-active{
+    height: var(--open-h) !important;
+    box-shadow: var(--shadow-md)
+  }
+
+  .pn-top b{
+    font-size: clamp(2.8rem, 9vw, 3.6rem);
+    transition: transform .8s var(--ease)
+  }
+
+  .pn.is-active .pn-top b{
+    transform: scale(1.08);
+    transform-origin: 0 100%
+  }
+
+  /* collapsed label sits on the right, horizontal */
+  .acc .pn-min{
+    display: flex !important;
+    position: absolute;
+    left: auto;
+    right: 24px;
+    top: 26px;
+    bottom: auto;
+    align-items: center;
+    gap: 12px;
+    opacity: 1 !important;
+    transform: none;
+    transition: opacity .35s, transform .6s var(--ease)
+  }
+
+  .acc .pn-min span{
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: clamp(1.25rem, 4.4vw, 1.7rem);
+    text-align: right;
+    white-space: normal;
+    max-width: 12ch
+  }
+
+  .acc .pn-min::after{
+    content: "";
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .55);
+    background: no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")
+  }
+
+  .acc .pn.is-active .pn-min{
+    opacity: 0 !important;
+    transform: translateY(-8px);
+    pointer-events: none
+  }
+
+  /* expanded content rises in, line by line */
+  .acc .pn-full{
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    width: auto;
+    margin: 0;
+    opacity: 0 !important;
+    transform: translateY(18px) !important;
+    pointer-events: none !important;
+    transition: opacity .3s, transform .4s var(--ease)
+  }
+
+  .acc .pn.is-active .pn-full{
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    transition: opacity .5s .2s, transform .7s var(--ease) .2s
+  }
+
+  .acc .pn-full>*{
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .3s, transform .3s
+  }
+
+  .acc .pn.is-active .pn-full>*{
+    opacity: 1;
+    transform: none;
+    transition: opacity .6s var(--ease), transform .8s var(--ease)
+  }
+
+  .acc .pn.is-active .pn-full>*:nth-child(1){
+    transition-delay: .30s
+  }
+
+  .acc .pn.is-active .pn-full>*:nth-child(2){
+    transition-delay: .38s
+  }
+
+  .acc .pn.is-active .pn-full>*:nth-child(3){
+    transition-delay: .46s
+  }
+
+  .acc .pn.is-active .pn-full>*:nth-child(4){
+    transition-delay: .54s
+  }
+
+  .pn.is-active::before{
+    transform: scale(1.35) translate(-20px, 20px)
+  }
+
+  .pn.is-active .go{
+    transform: rotate(-45deg)
+  }
+
+  .pn-full h3{
+    font-size: clamp(1.7rem, 6vw, 2.4rem)
+  }
+
+  .pn-full p{
+    margin-bottom: 16px
+  }
+}
+
+@media(max-width:800px) and (min-width:481px){
+  .acc{
+    --open-h: 320px
+  }
+}
+
+@media(max-width:480px){
+  .acc{
+    --open-h: 385px
+  }
+
+  .acc .pn{
+    padding: 20px
+  }
+
+  .acc .pn-min{
+    right: 20px;
+    top: 24px
+  }
+
+  .acc .pn-full{
+    left: 20px;
+    right: 20px;
+    bottom: 20px
+  }
+}
+
+@media(max-width:360px){
+  .acc{
+    --open-h: 430px
+  }
+}
+
+@media(max-height:540px) and (orientation:landscape) and (max-width:1100px){
+  .acc{
+    --open-h: 300px
+  }
+
+  .acc .pn{
+    height: 112px
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  .acc .pn,
+.acc .pn-full,
+.acc .pn-full>*,
+.acc .pn-min{
+    transition: none !important
+  }
+}
+
+/* ===== HERO, portrait screens (phones + tablets held upright) =====
+   The book stack used to sit behind the headline. Here the text comes first
+   and the 3D stack gets its own block underneath, so nothing overlaps. */
+@media(orientation:portrait){
+  .hero{
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh
+  }
+
+  .hero::after{
+    display: none
+  }
+
+  .hero .wrap{
+    order: 1;
+    flex: none;
+    height: auto;
+    justify-content: flex-start;
+    padding-block: clamp(92px, 13svh, 150px) clamp(8px, 2svh, 24px)
+  }
+}
+
+/* tablets held upright: larger hero type so it balances the stack */
+@media(orientation:portrait) and (min-width:700px){
+  .hero h1{
+    font-size: clamp(3.4rem, 8.4vw, 6rem);
+    max-width: 14ch
+  }
+
+  .hero-foot p{
+    font-size: 1.2rem;
+    max-width: 46ch
+  }
+}
+
+/* ===== PHONE POLISH ===== */
+@media(max-width:640px){
+
+  /* three stats stay on one row instead of leaving one orphaned below */
+  .facts{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 14px 10px
+  }
+
+  .facts strong{
+    font-size: 1.75rem
+  }
+
+  .facts span{
+    font-size: .76rem
+  }
+
+  .facts div{
+    padding-left: 10px
+  }
+
+  /* footer: Schools and Explore sit side by side, contact spans the row */
+  footer .ft-grid{
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 20px
+  }
+
+  footer .ft-grid>:last-child{
+    grid-column: 1 / -1
+  }
+}
+
+/* ===== TOUCH TARGETS (>= 44px) on touch devices ===== */
+@media(pointer:coarse){
+
+  .logo{
+    min-height: 44px
+  }
+
+  footer ul{
+    gap: 0
+  }
+
+  footer .ft-grid ul a,
+footer .ft-contact a{
+    padding-block: 10px
+  }
+
+  footer .ft-bar nav{
+    gap: 0 14px
+  }
+
+  footer .ft-bar a{
+    display: inline-block;
+    padding-block: 11px
+  }
+}
